@@ -3,7 +3,7 @@
   <div class="navbar">
     <div class="wrap navbar__inner">
       <a class="logo" href="index.html" aria-label="Artemis Coating — accueil">
-        <img class="logo__img" src="assets/logo-artemis.png?v=20261123b" alt="Artemis Coating" width="112" height="64">
+        <img class="logo__img" src="assets/logo-artemis.png?v=20261123b" alt="Artemis Coating" width="135" height="74">
       </a>
 
       <nav class="nav-main" aria-label="Navigation principale">
@@ -46,7 +46,7 @@
             <svg class="caret" width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1 L5 5 L9 1"/></svg>
           </button>
           <div class="panel training" id="panel-formation">
-            <img src="assets/formation-visuel-3.jpg?v=20261125c" alt="" loading="lazy">
+            <img src="assets/formation-visuel-4.jpg?v=20261202a" alt="" loading="lazy">
             <div class="training__body">
               <span class="eyebrow" style="font-size:11px">Formation professionnelle</span>
               <a class="training__title" href="formation-epoxy-a-z.html">Formation d’époxy Artemis System</a>
@@ -63,6 +63,10 @@
       </nav>
 
       <div class="nav-actions">
+        <button class="lang-switch lang-switch--head lang-switch--single" type="button" data-lang-toggle data-target="en" aria-label="Passer en anglais" title="Passer en anglais">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg>
+          <span data-lang-label>EN</span>
+        </button>
         <a class="icon-btn cart-link" href="panier.html" aria-label="Panier">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M3 6 H17 L16 18 H4 Z"/><path d="M7 6 V4.5 A3 3 0 0 1 13 4.5 V6"/></svg>
           <span class="cart-count" data-cart-count hidden>0</span>
@@ -78,7 +82,7 @@
 <div class="mobile-menu" id="mobile-menu" aria-label="Menu mobile">
   <div class="mm-top">
     <a class="logo" href="index.html" aria-label="Artemis Coating — accueil">
-      <img class="logo__img" src="assets/logo-artemis.png?v=20261123b" alt="Artemis Coating" width="112" height="64">
+      <img class="logo__img" src="assets/logo-artemis.png?v=20261123b" alt="Artemis Coating" width="135" height="74">
     </a>
     <button class="icon-btn" type="button" aria-label="Fermer le menu" id="mm-close" style="color:var(--gold)">
       <svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 3 L17 17 M17 3 L3 17"/></svg>
@@ -106,7 +110,10 @@
   <div class="mm-foot">
     <a class="mm-cart" href="panier.html">Panier <span class="cart-count" data-cart-count hidden>0</span></a>
     <a class="btn-quote" href="contact.html">Demander une soumission</a>
-    <div class="mm-foot__line"><a href="tel:+18193888343">+1 (819) 388-8343</a><span>FR / EN</span></div>
+    <div class="mm-foot__line"><a href="tel:+18193888343">+1 (819) 388-8343</a><button class="lang-switch lang-switch--mobile lang-switch--single" type="button" data-lang-toggle data-target="en" aria-label="Passer en anglais" title="Passer en anglais">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg>
+      <span data-lang-label>EN</span>
+    </button></div>
   </div>
 </div>
 

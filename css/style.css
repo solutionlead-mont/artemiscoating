@@ -44,12 +44,12 @@ main#contenu x-dc h2.finition-titre{font-size:24px!important}
 .site-header{position:fixed;inset:0 0 auto 0;z-index:50}
 .navbar{position:relative;background:rgba(17,17,16,.35);border-bottom:1px solid rgba(201,164,106,.28);transition:background .3s}
 .site-header.is-scrolled .navbar,.site-header.has-open .navbar{background:rgba(17,17,16,.97);backdrop-filter:blur(8px)}
-.navbar__inner{height:88px;display:flex;align-items:center;justify-content:space-between;gap:24px;transition:height .3s}
+.navbar__inner{height:88px;display:flex;align-items:center;justify-content:space-between;gap:16px;transition:height .3s}
 .site-header.is-scrolled .navbar__inner{height:68px}
 
-.logo{display:flex;align-items:center;gap:14px;color:var(--ivory)}
-.logo__img{display:block;width:auto;height:62px;max-width:100%;object-fit:contain;flex-shrink:0;transition:height .3s}
-.site-header.is-scrolled .logo__img{height:50px}
+.logo{display:flex;align-items:center;gap:14px;color:var(--ivory);flex-shrink:0}
+.logo__img{display:block;width:auto;height:74px;max-width:100%;object-fit:contain;flex-shrink:0;transition:height .3s}
+.site-header.is-scrolled .logo__img{height:58px}
 .logo__mark{width:40px;height:34px;flex-shrink:0;transition:width .3s,height .3s}
 .site-header.is-scrolled .logo__mark{width:32px;height:27px}
 .logo__text{display:flex;flex-direction:column;gap:5px;line-height:1}
@@ -59,19 +59,40 @@ main#contenu x-dc h2.finition-titre{font-size:24px!important}
 
 .nav-main{display:flex;align-items:center;gap:2px;height:100%}
 .nav-item{height:100%;display:flex}
-.nav-link{position:relative;height:100%;padding:0 14px;white-space:nowrap;display:flex;align-items:center;gap:8px;background:none;border:0;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ivory);transition:color .2s}
-.nav-link::after{content:"";position:absolute;left:14px;right:14px;bottom:-1px;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .25s}
+.nav-link{position:relative;height:100%;padding:0 11px;white-space:nowrap;display:flex;align-items:center;gap:7px;background:none;border:0;font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--ivory);transition:color .2s}
+.nav-link::after{content:"";position:absolute;left:11px;right:11px;bottom:-1px;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .25s}
 .nav-link:hover,.nav-item.is-open>.nav-link,.nav-link.is-current{color:var(--gold)}
 .nav-link:hover::after,.nav-item.is-open>.nav-link::after,.nav-link.is-current::after{transform:scaleX(1)}
 .nav-link .caret{transition:transform .2s}
 .nav-item.is-open>.nav-link .caret{transform:rotate(180deg)}
 .shop-tag{padding:2px 6px;border:1px solid rgba(201,164,106,.6);color:var(--gold);font-family:var(--mono);font-size:9px;letter-spacing:.08em}
 
-.nav-actions{display:flex;align-items:center;gap:10px}
+.nav-actions{display:flex;align-items:center;gap:8px}
 .icon-btn{width:44px;height:44px;display:flex;align-items:center;justify-content:center;background:none;border:0;color:var(--ivory)}
 .icon-btn:hover{color:var(--gold)}
-.btn-quote{height:46px;padding:0 22px;white-space:nowrap;display:inline-flex;align-items:center;background:var(--gold);color:var(--black);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;transition:background .2s}
+.btn-quote{height:46px;padding:0 20px;white-space:nowrap;display:inline-flex;align-items:center;background:var(--gold);color:var(--black);font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;transition:background .2s}
 .btn-quote:hover{background:#D8B77E}
+
+/* Bouton de langue : affiche la langue vers laquelle on bascule (EN / FR). */
+.lang-switch{font-family:var(--mono);font-size:12px;letter-spacing:.08em;line-height:1}
+.lang-switch--single{height:36px;display:inline-flex;align-items:center;gap:7px;padding:0 11px;background:none;border:1px solid rgba(201,164,106,.45);color:var(--ivory);cursor:pointer;transition:color .2s,background .2s,border-color .2s}
+.lang-switch--single:hover{background:var(--gold);border-color:var(--gold);color:var(--black)}
+.lang-switch--single svg{width:15px;height:15px;flex-shrink:0}
+.lang-switch--single [data-lang-label]{font-weight:700;letter-spacing:.1em}
+.lang-switch--mobile{font-size:12px;height:30px;padding:0 9px;gap:6px}
+.lang-switch--mobile svg{width:13px;height:13px}
+@media (max-width:1300px){.lang-switch--head{display:none}}
+/* Entre 1280 et 1440 px, le menu desktop est encore affiché : on resserre
+   les liens et les marges du header pour que le logo conserve sa taille
+   réelle (135 px de large) sans déborder. */
+@media (min-width:1280px) and (max-width:1440px){
+  .navbar__inner{gap:10px;padding-left:24px;padding-right:24px}
+  .nav-main{gap:0}
+  .nav-link{padding:0 8px;font-size:12px;letter-spacing:.05em;gap:6px}
+  .nav-link::after{left:8px;right:8px}
+  .btn-quote--desk{padding:0 12px;font-size:11px;letter-spacing:.08em}
+  .nav-actions{gap:6px}
+}
 
 /* Panier — pastille de quantité */
 .cart-link{position:relative}
@@ -113,7 +134,7 @@ main#contenu x-dc h2.finition-titre{font-size:24px!important}
 .mega-card small{font-size:14px;color:var(--text-4)}
 
 .training{width:600px;display:grid;grid-template-columns:220px 1fr;border:1px solid rgba(201,164,106,.35);border-top:2px solid var(--gold)}
-.training img{width:100%;height:100%;object-fit:contain;background:#1C1A17;padding:8px}
+.training img{width:100%;height:100%;object-fit:cover;background:#1C1A17;padding:0}
 .training__body{padding:28px;display:flex;flex-direction:column;gap:14px}
 .training__title{font-weight:800;font-stretch:72%;font-size:30px;line-height:1;text-transform:uppercase}
 .training__title:hover{color:var(--gold)}
@@ -133,6 +154,7 @@ main#contenu x-dc h2.finition-titre{font-size:24px!important}
   .burger span{display:block;width:22px;height:1.5px;background:var(--ivory)}
   .burger span:last-child{width:14px;background:var(--gold);align-self:flex-end;margin-right:11px}
   .navbar__inner,.site-header.is-scrolled .navbar__inner{height:68px}
+  .logo__img,.site-header.is-scrolled .logo__img{height:58px}
   .logo__mark{width:30px;height:26px}
   .logo__word{font-size:17px}
   .logo__sub{font-size:7px}
@@ -1016,4 +1038,3 @@ h1,.hero h1{font-family:var(--display);font-stretch:100%;line-height:1.02;text-r
   .fe-estimator .fe-nav{flex-direction:column;align-items:stretch}
   .fe-estimator .fe-nav .btn{width:100%}
 }
-
