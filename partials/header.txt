@@ -46,7 +46,7 @@
             <svg class="caret" width="10" height="6" viewBox="0 0 10 6" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 1 L5 5 L9 1"/></svg>
           </button>
           <div class="panel training" id="panel-formation">
-            <img src="assets/formation-visuel-4.jpg?v=20261202a" alt="" loading="lazy">
+            <img src="assets/formation-visuel-apropos.jpg?v=20261217i" alt="" loading="lazy">
             <div class="training__body">
               <span class="eyebrow" style="font-size:11px">Formation professionnelle</span>
               <a class="training__title" href="formation-epoxy-a-z.html">Formation d’époxy Artemis System</a>
