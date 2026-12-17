@@ -1,57 +1,135 @@
 /* =========================================================
-   Accueil — images produit synchronisées avec Shopify
+   Accueil — produits en vedette générés depuis Shopify
    ---------------------------------------------------------
-   Les cartes produits de l'accueil gardent une image locale
-   en repli, mais dès que l'API Storefront répond, chaque
-   image est remplacée par l'image « featuredImage » actuelle
-   du produit Shopify. Ainsi, changer l'image dans Shopify
-   met automatiquement à jour l'accueil, sans republier le
-   site ni remplacer les fichiers assets/produits/.
+   Les cartes de l'accueil sont reconstruites à partir du
+   catalogue Shopify : les produits supprimés sont remplacés
+   par des produits existants, les nouveaux produits peuvent
+   apparaître automatiquement, et les images / prix / badges
+   suivent Shopify sans republier le site.
+
+   Le balisage statique de index.html sert de repli si Shopify
+   est indisponible ou non configuré.
    ========================================================= */
 (function () {
   'use strict';
+
+  var MAX_PRODUCTS = 4;
+
+  // Produits prioritaires (ordre d'affichage souhaité). Un handle
+  // absent de Shopify est remplacé par un produit en stock.
+  var FEATURED_HANDLES = [
+    'signature-401',
+    'support-rouleau-18-big-ben',
+    'caps-rouleau-18',
+    'ductape-noir'
+  ];
+
+  var QUERY = [
+    'query HomeProducts {',
+    '  products(first: 250, sortKey: BEST_SELLING) {',
+    '    edges { node {',
+    '      handle title availableForSale',
+    '      featuredImage { url altText width height }',
+    '      priceRange { minVariantPrice { amount currencyCode } }',
+    '    } }',
+    '  }',
+    '}'
+  ].join('\n');
 
   function ready(fn) {
     if (document.readyState !== 'loading') fn();
     else document.addEventListener('DOMContentLoaded', fn);
   }
 
+  function pickProducts(nodes, S) {
+    var byHandle = {};
+    nodes.forEach(function (p) {
+      if (p && p.handle && p.featuredImage && p.featuredImage.url) byHandle[p.handle] = p;
+    });
+
+    var selected = [];
+    var used = {};
+
+    // 1. Produits prioritaires encore présents dans Shopify.
+    FEATURED_HANDLES.forEach(function (handle) {
+      var p = byHandle[handle];
+      if (p && selected.length < MAX_PRODUCTS) {
+        selected.push(p);
+        used[handle] = true;
+      }
+    });
+
+    // 2. Complète les places libres avec des produits réels,
+    //    en priorisant ceux qui sont en stock.
+    function fill(onlyAvailable) {
+      nodes.forEach(function (p) {
+        if (selected.length >= MAX_PRODUCTS) return;
+        if (!p || !p.featuredImage || !p.featuredImage.url) return;
+        if (used[p.handle]) return;
+        if (onlyAvailable && !p.availableForSale) return;
+        selected.push(p);
+        used[p.handle] = true;
+      });
+    }
+    fill(true);
+    fill(false);
+
+    return selected;
+  }
+
+  function cardHTML(p, S) {
+    var img = p.featuredImage || {};
+    var url = S.imageUrl ? S.imageUrl(img.url, 900) : img.url;
+    var alt = img.altText || p.title;
+    var width = img.width || 600;
+    var height = img.height || 750;
+
+    var badge = '';
+    if (!p.availableForSale) {
+      badge = '<span class="product__badge product__badge--out">Épuisé</span>';
+    } else if (p.handle === 'signature-401') {
+      badge = '<span class="product__badge">Populaire</span>';
+    }
+
+    var min = p.priceRange && p.priceRange.minVariantPrice;
+    var amount = min ? parseFloat(min.amount) : 0;
+    var price = isFinite(amount) && amount > 0
+      ? 'À partir de <strong>' + S.esc(S.money(amount, min.currencyCode)) + '</strong>'
+      : 'Prix sur demande';
+
+    return '<li>' +
+      '<a class="product" href="produit.html?handle=' + encodeURIComponent(p.handle) + '">' +
+        '<span class="product__media">' +
+          '<img src="' + S.esc(url) + '" alt="' + S.esc(alt) + '" width="' + Number(width) + '" height="' + Number(height) + '" data-shopify-handle="' + S.esc(p.handle) + '" data-shopify-loaded="1">' +
+          badge +
+        '</span>' +
+        '<span class="product__body">' +
+          '<span class="product__name">' + S.esc(p.title) + '</span>' +
+          '<span class="product__price">' + price + '</span>' +
+        '</span>' +
+      '</a>' +
+    '</li>';
+  }
+
   function start() {
     var S = window.ArtemisShopify;
-    var images = Array.prototype.slice.call(document.querySelectorAll('img[data-shopify-handle]'));
-    if (!S || typeof S.configured !== 'function' || !S.configured() || !images.length) return;
+    var list = document.querySelector('.product-list');
+    if (!S || typeof S.configured !== 'function' || !S.configured() || !list) return;
 
-    var handles = [];
-    var byHandle = {};
-    images.forEach(function (img) {
-      var handle = String(img.getAttribute('data-shopify-handle') || '').trim();
-      if (!handle || byHandle[handle]) return;
-      byHandle[handle] = img;
-      handles.push(handle);
-    });
-    if (!handles.length) return;
+    S.graphql(QUERY).then(function (data) {
+      if (!data || !data.products || !data.products.edges) return;
+      var nodes = data.products.edges.map(function (e) { return e.node; }).filter(Boolean);
+      if (!nodes.length) return;
 
-    var declarations = handles.map(function (_, i) { return '$h' + i + ': String!'; }).join(', ');
-    var fields = handles.map(function (_, i) {
-      return 'p' + i + ': product(handle: $h' + i + ') { handle title featuredImage { url altText width height } }';
-    }).join('\n');
-    var variables = {};
-    handles.forEach(function (h, i) { variables['h' + i] = h; });
-    var query = 'query HomeProducts(' + declarations + ') {\n' + fields + '\n}';
+      var selected = pickProducts(nodes, S);
+      if (!selected.length) return;
 
-    S.graphql(query, variables).then(function (data) {
-      if (!data) return;
-      handles.forEach(function (handle, i) {
-        var product = data['p' + i];
-        var img = byHandle[handle];
-        if (!product || !img || !product.featuredImage || !product.featuredImage.url) return;
-        var url = S.imageUrl ? S.imageUrl(product.featuredImage.url, 900) : product.featuredImage.url;
-        if (url && img.getAttribute('src') !== url) img.src = url;
-        if (product.featuredImage.altText) img.alt = product.featuredImage.altText;
-        img.setAttribute('data-shopify-loaded', '1');
-      });
+      // Remplacement instantané : toute carte statique (produit
+      // supprimé, image obsolète, mauvais prix) est remplacée.
+      list.innerHTML = selected.map(function (p) { return cardHTML(p, S); }).join('');
     }).catch(function (err) {
-      console.warn('[accueil] images Shopify indisponibles — images locales conservées.', err);
+      // Shopify indisponible : on conserve le balisage statique de repli.
+      console.warn('[accueil] produits Shopify indisponibles — cartes locales conservées.', err);
     });
   }
 

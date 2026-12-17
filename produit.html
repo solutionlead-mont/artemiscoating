@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="css/style.css?v=20261202g">
 <link rel="stylesheet" href="css/responsive-pages.css?v=20261117a">
 <link rel="stylesheet" href="css/boutique.css?v=20261116">
-<link rel="stylesheet" href="css/produit.css?v=20261124b">
+<link rel="stylesheet" href="css/produit.css?v=20261217a">
 </head>
 <body data-page="produits">
   <a href="#contenu" class="sr-only">Aller au contenu</a>
@@ -74,8 +74,17 @@
         <h1 class="pdp-title" data-pdp-title></h1>
         <p class="pdp-lead" data-pdp-lead></p>
 
-        <div class="pdp-price" data-pdp-price></div>
-        <p class="pdp-taxes">Taxes et livraison calculées au paiement.</p>
+        <details class="pdp-acc pdp-acc--description">
+          <summary>Description</summary>
+          <div class="pdp-acc__body">
+            <div class="pdp-description" data-pdp-description></div>
+          </div>
+        </details>
+
+        <div class="pdp-price-row">
+          <div class="pdp-price" data-pdp-price></div>
+          <p class="pdp-taxes">Taxes et livraison calculées au paiement.</p>
+        </div>
 
         <form class="pdp-buy" data-pdp-form novalidate>
           <label class="pdp-variants" data-pdp-options-wrap hidden>
@@ -116,11 +125,6 @@
 
     <!-- Détails -->
     <div class="pdp-details" data-pdp-details>
-      <section class="pdp-details__main">
-        <h2>Description</h2>
-        <div class="pdp-description" data-pdp-description></div>
-      </section>
-
       <aside class="pdp-details__side">
         <details class="pdp-acc" open>
           <summary>Caractéristiques</summary>
@@ -161,8 +165,8 @@
 
 <script src="js/include.js"></script>
 <script src="js/lang.js?v=20261126e"></script>
-<script src="js/shopify.js?v=20261115"></script>
-<script src="js/produit.js?v=20261113"></script>
-<script src="js/main.js?v=20261113"></script>
+<script src="js/shopify.js?v=20261217d"></script>
+<script src="js/produit.js?v=20261217d"></script>
+<script src="js/main.js?v=20261217a"></script>
 </body>
 </html>

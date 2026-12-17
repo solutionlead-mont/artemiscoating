@@ -332,6 +332,8 @@
   function renderDescription() {
     var el = q('[data-pdp-description]');
     if (!el) return;
+    var box = el.closest('details');
+    if (box) box.hidden = false;
     var html = state.product.descriptionHtml;
     if (html) {
       el.innerHTML = sanitize(html);

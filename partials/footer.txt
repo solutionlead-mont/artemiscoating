@@ -36,11 +36,9 @@
         <h3>Contact</h3>
         <a href="tel:+18193888343">+1 (819) 388-8343</a>
         <a href="mailto:epoxyartemis@hotmail.com">epoxyartemis@hotmail.com</a>
-        <span class="rbq">LICENCE RBQ [XXXX-XXXX-XX]</span>
+        <span class="rbq">LICENCE RBQ 5668-7593-01</span>
         <div class="socials">
-          <a href="https://www.facebook.com/profile.php?id=61585987451371" aria-label="Facebook">FB</a>
-          <a href="#" aria-label="Instagram">IG</a>
-          <a href="#" aria-label="TikTok">TT</a>
+          <a href="http://facebook.com/p/Epoxy-Artemis-61585987451371/" aria-label="Facebook">FB</a>
         </div>
       </div>
     </div>

@@ -477,7 +477,44 @@
     money: cartMoney
   };
 
-  /* ---------- 6. Divers ---------- */
+  /* ---------- 6. FAQ (accordéon questions/réponses) ---------- */
+  function initFaq() {
+    if (window.__artemisFaq) return;
+    window.__artemisFaq = true;
+    document.addEventListener('click', function (e) {
+      var btn = e.target.closest && e.target.closest('button[aria-expanded]');
+      if (!btn) return;
+      // Only handle FAQ-style toggles: button followed by a <p> answer in the same container
+      var answer = btn.nextElementSibling;
+      if (!answer || answer.tagName !== 'P') return;
+      // Make sure this looks like our FAQ block (button contains the +/- marker span)
+      var icon = btn.querySelector('span[aria-hidden="true"]');
+      if (!icon || (icon.textContent !== '+' && icon.textContent !== '−' && icon.textContent !== '-')) return;
+
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      // Close other items in the same FAQ list
+      var item = btn.parentElement;
+      var list = item && item.parentElement ? item.parentElement : null;
+      if (list) {
+        list.querySelectorAll('button[aria-expanded="true"]').forEach(function (other) {
+          if (other === btn) return;
+          var otherAnswer = other.nextElementSibling;
+          var otherIcon = other.querySelector('span[aria-hidden="true"]');
+          other.setAttribute('aria-expanded', 'false');
+          other.style.color = '#ECE6DA';
+          if (otherIcon) otherIcon.textContent = '+';
+          if (otherAnswer && otherAnswer.tagName === 'P') otherAnswer.hidden = true;
+        });
+      }
+
+      btn.setAttribute('aria-expanded', String(!open));
+      btn.style.color = open ? '#ECE6DA' : '#C9A46A';
+      if (icon) icon.textContent = open ? '+' : '−';
+      answer.hidden = open;
+    });
+  }
+
+  /* ---------- 7. Divers ---------- */
   function initMisc() {
     var y = document.getElementById('year');
     if (y) y.textContent = new Date().getFullYear();
@@ -485,19 +522,45 @@
     if (v && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
   }
 
+  /* ---------- 8. Bouton estimation : éviter le chevauchement du pied de page ---------- */
+  function initFabAvoidFooter() {
+    var fab = document.querySelector('.fab-est');
+    var footer = document.querySelector('.footer');
+    if (!fab || !footer || fab.__avoidFooter) return;
+    fab.__avoidFooter = true;
+    function update() {
+      var base = window.matchMedia('(max-width:640px)').matches ? 12 : 24;
+      var fr = footer.getBoundingClientRect();
+      var vh = window.innerHeight || document.documentElement.clientHeight;
+      var overlap = (vh - fr.top) + base;
+      if (overlap > base) {
+        var maxBottom = Math.max(base, vh - fab.offsetHeight - 8);
+        fab.style.bottom = Math.min(overlap, maxBottom) + 'px';
+      } else {
+        fab.style.bottom = '';
+      }
+    }
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    window.addEventListener('load', update);
+    update();
+  }
+
   /* ---------- Démarrage ----------
      Le formulaire démarre tout de suite.
      Le menu et le pied de page démarrent quand ils sont présents :
      immédiatement (fichier unique) ou après leur insertion (version modulaire). */
-  function startPage() { safe('formulaire', initRouter); safe('panier', initCart); safe('divers', initMisc); }
+  function startPage() { safe('formulaire', initRouter); safe('FAQ', initFaq); safe('panier', initCart); safe('divers', initMisc); safe('fab footer', initFabAvoidFooter); }
   function startLayout() {
     if (window.__artemisLayout) return;
     window.__artemisLayout = true;
     safe('barre collante', initSticky);
     safe('menus déroulants', initDropdowns);
     safe('menu mobile', initMobileMenu);
+    safe('FAQ', initFaq);
     safe('panier', initCart);
     safe('divers', initMisc);
+    safe('fab footer', initFabAvoidFooter);
   }
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', startPage);
