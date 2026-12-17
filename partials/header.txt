@@ -100,7 +100,6 @@
     <button class="mm-row" type="button" aria-expanded="false" data-acc="acc-formation">Formation<span class="plus" aria-hidden="true">+</span></button>
     <div class="mm-sub" id="acc-formation">
       <a class="all" href="formation-epoxy-a-z.html">Formation d’époxy Artemis System <span class="gold">→</span></a>
-      <span class="training__sub">Application, Marketing, Vente, & Opérations</span>
       <span class="chips"><span>Application</span><span>Marketing</span><span>Vente</span><span>Opérations</span></span>
     </div>
     <a class="mm-row" href="produits.html">Produits <span class="shop-tag" style="font-stretch:100%;font-weight:400">BOUTIQUE</span></a>
