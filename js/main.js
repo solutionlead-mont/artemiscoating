@@ -396,7 +396,7 @@
   function cartSyncCheckout() {
     var btn = document.querySelector('[data-cart-checkout]');
     if (!btn) return;
-    btn.textContent = shopifyConfigured() ? 'Passer à la caisse →' : 'Demander une soumission →';
+    btn.textContent = shopifyConfigured() ? 'Passer à la caisse →' : 'Nous contacter →';
     if (!shopifyConfigured()) btn.setAttribute('href', 'contact.html');
   }
 

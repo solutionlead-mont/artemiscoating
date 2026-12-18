@@ -4,7 +4,6 @@
     <div class="wrap">
       <p class="display">Un projet d’époxy ? <span class="gold">Parlons-en.</span></p>
       <div class="footer__cta-btns">
-        <a class="btn btn--gold" href="contact.html">Demander une soumission</a>
         <a class="btn btn--outline" href="tel:+18193888343">+1 (819) 388-8343</a>
       </div>
     </div>
