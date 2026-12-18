@@ -126,7 +126,7 @@
     </span>
     <span class="fab-est__txt">
       <span class="fab-est__label">Estimation gratuite</span>
-      <span class="fab-est__sub">Votre prix en 2 minutes</span>
+      <span class="fab-est__sub">Votre prix en 60 secondes</span>
     </span>
     <span class="fab-est__arrow" aria-hidden="true">→</span>
   </a>
