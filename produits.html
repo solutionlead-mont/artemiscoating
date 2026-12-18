@@ -78,7 +78,7 @@
             <span class="shop-fallback__eyebrow">Boutique en ligne</span>
             <h2 data-fallback-title>Boutique en ligne bientôt disponible</h2>
             <p data-fallback-text>Le catalogue Shopify n'est pas encore connecté. En attendant, écrivez-nous : nous vous conseillons le bon produit et vous donnons le prix.</p>
-            <a class="btn btn--gold" href="contact.html">Nous contacter →</a>
+            <a class="btn btn--gold" href="estimateur.html">Estimation gratuite →</a>
             <button type="button" class="shop-retry" data-shop-retry hidden>Réessayer</button>
           </div>
 
@@ -103,13 +103,18 @@
   </section>
 
   <!-- ============================ VOLUME ============================ -->
-  <section class="shop-cta">
-    <div style="display:flex;flex-direction:column;gap:10px">
+  <section class="shop-cta shop-cta--video">
+    <video class="shop-cta__video" src="assets/pour.mp4" poster="assets/pour-poster.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+    <div class="shop-cta__shade" aria-hidden="true"></div>
+    <div class="shop-cta__inner" style="display:flex;flex-direction:column;gap:10px;position:relative;z-index:1">
       <span class="shop-cta__eyebrow">PROFESSIONNELS</span>
       <h2>Vous achetez en volume ?</h2>
       <p>Contactez-nous pour des conditions adaptées à vos chantiers.</p>
     </div>
-    <a href="contact.html">Nous contacter →</a>
+    <div style="position:relative;z-index:1;display:flex;gap:12px;flex-wrap:wrap;">
+      <a href="estimateur.html" style="height:58px;padding:0 32px;display:inline-flex;align-items:center;background:#C9A46A;color:#111110;font-weight:700;font-size:14px;letter-spacing:0.1em;text-transform:uppercase;">Estimation gratuite →</a>
+      <a href="contact.html" style="height:58px;padding:0 28px;display:inline-flex;align-items:center;background:rgba(17,17,16,.65);color:#ECE6DA;border:1px solid rgba(236,230,218,.5);font-weight:700;font-size:14px;letter-spacing:0.1em;text-transform:uppercase;">Nous contacter →</a>
+    </div>
   </section>
 
 </main>
