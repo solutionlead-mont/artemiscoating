@@ -50,7 +50,6 @@
             <div class="training__body">
               <span class="eyebrow" style="font-size:11px">Formation professionnelle</span>
               <a class="training__title" href="formation-epoxy-a-z.html">Formation d’époxy Artemis System</a>
-              <span class="training__sub">Application, Marketing, Vente, & Opérations</span>
               <span class="chips"><span>Application</span><span>Marketing</span><span>Vente</span><span>Opérations</span></span>
               <a class="btn-quote" href="formation-epoxy-a-z.html">Découvrir la formation →</a>
             </div>
