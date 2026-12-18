@@ -1,14 +1,6 @@
 <!-- Pied de page partagé -->
 <footer class="footer">
-  <div class="footer__cta">
-    <div class="wrap">
-      <p class="display">Un projet d’époxy ? <span class="gold">Parlons-en.</span></p>
-      <div class="footer__cta-btns">
-        <a class="btn btn--outline" href="tel:+18193888343">+1 (819) 388-8343</a>
-      </div>
-    </div>
-  </div>
-  <div class="wrap footer__main">
+<div class="wrap footer__main">
     <div class="footer__cols">
       <div class="footer__brand">
         <a class="logo" href="index.html" aria-label="Artemis Coating — accueil">
@@ -33,7 +25,6 @@
       </nav>
       <div class="footer__col">
         <h3>Contact</h3>
-        <a href="tel:+18193888343">+1 (819) 388-8343</a>
         <a href="mailto:epoxyartemis@hotmail.com">epoxyartemis@hotmail.com</a>
         <span class="rbq">LICENCE RBQ 5668-7593-01</span>
         <div class="socials">

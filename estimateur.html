@@ -146,11 +146,6 @@
               <div class="field"><label for="firstName">Prénom</label><input type="text" id="firstName" placeholder="Jean" required></div>
               <div class="field"><label for="lastName">Nom</label><input type="text" id="lastName" placeholder="Tremblay" required></div>
             </div>
-            <div class="field">
-              <label for="phone">Numéro de téléphone</label>
-              <div class="phone-wrap"><span class="phone-prefix">+1</span><input type="tel" id="phone" placeholder="(555) 123-4567" required></div>
-              <p id="phone-error" class="error">Entrez un numéro de téléphone à 10 chiffres valide.</p>
-            </div>
             <div class="field"><label for="email">Courriel</label><input type="email" id="email" placeholder="jean@courriel.com" required><p id="email-error" class="error">Entrez une adresse courriel valide.</p></div>
             <div class="field">
               <label for="city">dans quelle ville êtes-vous situé?</label>
@@ -183,9 +178,6 @@
         <p class="fe-price-note" id="fePriceNote">Choisissez le type d’espace pour commencer.</p>
         <div class="breakdown" id="breakdownCard"></div>
         <p class="fe-waste">Les prix incluent environ 10 % de pertes de matériaux.</p>
-
-        <a href="tel:+18193888343" class="btn call-btn">📞 OBTENIR UNE SOUMISSION PRÉCISE</a>
-        <p class="call-note">Planifiez un devis final à domicile. Aucun paiement requis. La visite à domicile est gratuite — votre entrepreneur a seulement besoin de voir l’espace pour vous donner un prix précis.</p>
       </div>
     </aside>
 
@@ -559,14 +551,6 @@ function sendLead(type){
   document.querySelectorAll('[data-prev]').forEach(function(btn){btn.addEventListener('click',prevStep);});
   goToStep(0,false);
 
-  var phoneEl=document.getElementById('phone');
-  if(phoneEl)phoneEl.addEventListener('input',function(){
-    var d=normalizePhoneDigits(this.value),out='';
-    if(d.length>=1)out='('+d.slice(0,3);
-    if(d.length>=4)out+=') '+d.slice(3,6);
-    if(d.length>=7)out+='-'+d.slice(6,10);
-    this.value=out;clearFieldError('phone');
-  });
   ['email','city'].forEach(function(id){
     var el=document.getElementById(id);
     if(el)el.addEventListener('input',function(){clearFieldError(id);});

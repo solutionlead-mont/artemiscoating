@@ -107,7 +107,7 @@
   </nav>
   <div class="mm-foot">
     <a class="mm-cart" href="panier.html">Panier <span class="cart-count" data-cart-count hidden>0</span></a>
-    <div class="mm-foot__line"><a href="tel:+18193888343">+1 (819) 388-8343</a><button class="lang-switch lang-switch--mobile lang-switch--single" type="button" data-lang-toggle data-target="en" aria-label="Passer en anglais" title="Passer en anglais">
+    <div class="mm-foot__line"><button class="lang-switch lang-switch--mobile lang-switch--single" type="button" data-lang-toggle data-target="en" aria-label="Passer en anglais" title="Passer en anglais">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3Z"/></svg>
       <span data-lang-label>EN</span>
     </button></div>
