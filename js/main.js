@@ -146,10 +146,11 @@
     if (!form) return;
     var status = document.getElementById('contact-form-status');
     var WEBHOOK = 'https://services.leadconnectorhq.com/hooks/lvss9d4i38XSQXA2R6Ut/webhook-trigger/4bd64033-f2c2-4d1d-a538-7a7a9d1d2401';
-    function setStatus(msg, err){
+    function setStatus(msg, err, ok){
       if(!status) return;
       status.textContent = msg || '';
-      status.style.color = err ? '#E07A6A' : '#C8C1B4';
+      status.style.color = err ? '#E07A6A' : (ok ? '#7FBF8A' : '#C8C1B4');
+      status.style.fontWeight = ok ? '700' : '400';
     }
     form.addEventListener('submit', async function(e){
       e.preventDefault();
@@ -180,7 +181,7 @@
         if(!res.ok && res.type !== 'opaque'){
           throw new Error('HTTP ' + res.status);
         }
-        setStatus('Merci ! Votre demande a été envoyée.');
+        setStatus('Merci ! Votre demande a été envoyée.', false, true);
         form.reset();
       } catch (err) {
         console.error('[Artemis] Envoi formulaire contact:', err);
