@@ -186,7 +186,7 @@
         form.reset();
       } catch (err) {
         console.error('[Artemis] Envoi formulaire contact:', err);
-        setStatus("Impossible d'envoyer la demande pour le moment. Appelez-nous au +1 (819) 388-8343.", true);
+        setStatus("Impossible d'envoyer la demande pour le moment. Appelez-nous au +1 (873) 700-1779.", true);
       } finally {
         if(btn){ btn.disabled = false; btn.textContent = btn.dataset.originalText || 'Envoyer ma demande ?'; }
       }
