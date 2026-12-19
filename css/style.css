@@ -250,7 +250,8 @@ main#contenu x-dc h2.finition-titre{font-size:24px!important}
 .products .wrap{padding-top:120px;padding-bottom:120px;display:flex;flex-direction:column;gap:56px}
 .section-head{display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px}
 .section-head h2{max-width:900px;font-size:clamp(30px,4vw,56px);line-height:.96;overflow-wrap:break-word}
-.product-list{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.product-list{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:24px}
+.product-list>li{flex:0 1 300px;max-width:300px}
 .product{display:flex;flex-direction:column;height:100%;background:var(--black);outline:1px solid var(--line-2);transition:outline-color .2s,transform .2s}
 .product:hover{outline-color:var(--gold);transform:translateY(-4px)}
 .product__media{position:relative;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 50% 38%, #2E2A24 0%, #1C1A17 72%);overflow:hidden;padding:22px}
@@ -360,7 +361,8 @@ main#contenu x-dc h2.finition-titre{font-size:24px!important}
   .helpbox__call{border-right:0;border-top:1px solid var(--line-2);border-bottom:0}
   .about .wrap{grid-template-columns:.8fr 1.6fr;gap:32px}
   .about__text{padding-right:0}
-  .product-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .product-list{gap:18px}
+  .product-list>li{flex-basis:300px}
   .estimate .wrap{grid-template-columns:1fr;gap:56px}
   .footer__cols{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -395,7 +397,8 @@ main#contenu x-dc h2.finition-titre{font-size:24px!important}
   .tile p{display:none}
   .tile__go{width:36px;height:36px;font-size:13px;margin-top:12px}
   .products .wrap{padding-top:88px;padding-bottom:88px}
-  .product-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .product-list{gap:12px}
+  .product-list>li{flex:1 1 260px;max-width:none}
   .product__media{padding:14px}
   .product__body{padding:14px}
   .product__name{font-size:18px}
