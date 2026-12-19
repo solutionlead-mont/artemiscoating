@@ -1,4 +1,4 @@
-# Artemis Coating — page d'accueil (HTML)
+# Artemis — page d'accueil (HTML)
 
 ## Deux façons d'utiliser le site
 

@@ -1,5 +1,5 @@
 /* =========================================================
-   Artemis Coating — sélecteur de langue FR / EN.
+   Artemis — sélecteur de langue FR / EN.
 
    Traduction du site entier côté navigateur, sans clé d'API :
    - le choix de langue est mémorisé dans le cookie « googtrans »

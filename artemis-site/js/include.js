@@ -1,5 +1,5 @@
 /* =========================================================
-   Artemis Coating — insère le menu et le pied de page partagés.
+   Artemis — insère le menu et le pied de page partagés.
    Utilisation dans une page :
      <div data-include="partials/header.html"></div>
      <div data-include="partials/footer.html"></div>

@@ -3,8 +3,8 @@
 <div class="wrap footer__main">
     <div class="footer__cols">
       <div class="footer__brand">
-        <a class="logo" href="index.html" aria-label="Artemis Coating — accueil">
-          <img class="logo__img" src="assets/logo-artemis.png?v=20261123b" alt="Artemis Coating" width="112" height="64">
+        <a class="logo" href="index.html" aria-label="Artemis — accueil">
+          <img class="logo__img" src="assets/logo-artemis.png?v=20261123b" alt="Artemis" width="112" height="64">
         </a>
         <p>Produits, installation et formation : l'expertise époxy complète, au service des particuliers et des professionnels.</p>
         <p class="quote">La référence de l’époxy au Québec depuis plus de 20 ans.</p>
@@ -33,7 +33,7 @@
       </div>
     </div>
     <div class="footer__bottom">
-      <span>© <span id="year">2026</span> Artemis Coating. Tous droits réservés.</span>
+      <span>© <span id="year">2026</span> Artemis. Tous droits réservés.</span>
       <nav aria-label="Liens légaux">
         <a href="politique-de-confidentialite.html">Politique de confidentialité</a>
         <a href="termes-et-conditions.html">Termes et conditions</a>

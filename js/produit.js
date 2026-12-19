@@ -1,5 +1,5 @@
 /* =========================================================
-   Artemis Coating — fiche produit (Shopify Storefront API)
+   Artemis — fiche produit (Shopify Storefront API)
    Lit ?handle=… et affiche le produit, ses variantes, son prix
    et l'ajout au panier. Le panier est géré par js/main.js.
    ========================================================= */
@@ -135,7 +135,7 @@
     if (t) t.textContent = title;
     if (p) p.textContent = text;
     if (r) r.hidden = !retry;
-    document.title = title + ' — Artemis Coating';
+    document.title = title + ' — Artemis';
   }
 
   /* ---------- Galerie ---------- */
@@ -366,9 +366,9 @@
 
     var plain = htmlToText(product.descriptionHtml) || String(product.description || '');
 
-    document.title = product.title + ' — Artemis Coating';
+    document.title = product.title + ' — Artemis';
     var desc = q('meta[name="description"]');
-    if (desc) desc.setAttribute('content', firstSentence(plain, 155) || 'Fiche produit Artemis Coating.');
+    if (desc) desc.setAttribute('content', firstSentence(plain, 155) || 'Fiche produit Artemis.');
 
     var crumb = q('[data-pdp-crumb]');
     if (crumb) crumb.textContent = product.title.toUpperCase();

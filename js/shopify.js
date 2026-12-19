@@ -1,5 +1,5 @@
 /* =========================================================
-   Artemis Coating — Shopify Storefront API
+   Artemis — Shopify Storefront API
    ---------------------------------------------------------
    Catalogue en direct (fetch navigateur, jeton PUBLIC) + panier
    Shopify (cartCreate → checkoutUrl). Aucun jeton Admin ici.

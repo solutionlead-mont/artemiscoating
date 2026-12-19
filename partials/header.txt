@@ -2,8 +2,8 @@
 <header class="site-header" id="header">
   <div class="navbar">
     <div class="wrap navbar__inner">
-      <a class="logo" href="index.html" aria-label="Artemis Coating — accueil">
-        <img class="logo__img" src="assets/logo-artemis.png?v=20261123b" alt="Artemis Coating" width="135" height="74">
+      <a class="logo" href="index.html" aria-label="Artemis — accueil">
+        <img class="logo__img" src="assets/logo-artemis.png?v=20261123b" alt="Artemis" width="135" height="74">
       </a>
 
       <nav class="nav-main" aria-label="Navigation principale">
@@ -79,8 +79,8 @@
 <!-- Mobile menu -->
 <div class="mobile-menu" id="mobile-menu" aria-label="Menu mobile">
   <div class="mm-top">
-    <a class="logo" href="index.html" aria-label="Artemis Coating — accueil">
-      <img class="logo__img" src="assets/logo-artemis.png?v=20261123b" alt="Artemis Coating" width="135" height="74">
+    <a class="logo" href="index.html" aria-label="Artemis — accueil">
+      <img class="logo__img" src="assets/logo-artemis.png?v=20261123b" alt="Artemis" width="135" height="74">
     </a>
     <button class="icon-btn" type="button" aria-label="Fermer le menu" id="mm-close" style="color:var(--gold)">
       <svg width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 3 L17 17 M17 3 L3 17"/></svg>

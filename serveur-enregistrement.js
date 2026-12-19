@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* =========================================================
-   Artemis Coating — serveur local (site + enregistrement des tarifs).
+   Artemis — serveur local (site + enregistrement des tarifs).
 
    Rôle :
    - sert le site (HTML, CSS, JS, images, vidéo…) ;
@@ -282,7 +282,7 @@ server.on('error', function (err) {
 
 server.listen(PORT, HOST, function () {
   console.log('');
-  console.log('  Artemis Coating — serveur local');
+  console.log('  Artemis — serveur local');
   console.log('  ------------------------------------------------------');
   console.log('  Site       : http://' + HOST + ':' + PORT + '/');
   console.log('  Admin      : http://' + HOST + ':' + PORT + '/estimateur/admin.html');

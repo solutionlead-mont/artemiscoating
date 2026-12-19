@@ -1,5 +1,5 @@
 /* =========================================================
-   Artemis Coating — comportements du site
+   Artemis — comportements du site
    Chaque module est indépendant : si un élément manque sur la
    page (menu non chargé, pas de formulaire…), les autres
    continuent de fonctionner.
