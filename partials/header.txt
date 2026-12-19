@@ -22,17 +22,17 @@
                 <a class="link-underline" href="services-installation.html">Voir tous les services →</a>
               </div>
               <a class="mega-card" href="installation-residentielle.html">
-                <span class="mega-card__img"><img src="assets/services-residentiel.jpg?v=20261123c" alt="" loading="lazy"></span>
+                <span class="mega-card__img"><img src="assets/services-installation-menu.jpeg?v=20261219a" alt="" loading="lazy"></span>
                 <span class="mega-card__name">Résidentielle <span aria-hidden="true">→</span></span>
                 <small>Garages, sous-sols, espaces de vie</small>
               </a>
               <a class="mega-card" href="installation-commerciale.html">
-                <span class="mega-card__img"><img src="assets/services-commercial.jpg?v=20261123c" alt="" loading="lazy"></span>
+                <span class="mega-card__img"><img src="assets/services-installation-menu.jpeg?v=20261219a" alt="" loading="lazy"></span>
                 <span class="mega-card__name">Commerciale <span aria-hidden="true">→</span></span>
                 <small>Commerces, salles d'exposition, bureaux</small>
               </a>
               <a class="mega-card" href="installation-industrielle.html">
-                <span class="mega-card__img"><img src="assets/services-industriel.jpg?v=20261123c" alt="" loading="lazy"></span>
+                <span class="mega-card__img"><img src="assets/services-installation-menu.jpeg?v=20261219a" alt="" loading="lazy"></span>
                 <span class="mega-card__name">Industrielle <span aria-hidden="true">→</span></span>
                 <small>Entrepôts, ateliers, usines</small>
               </a>
@@ -91,9 +91,9 @@
     <button class="mm-row" type="button" aria-expanded="false" data-acc="acc-services">Services d'installation<span class="plus" aria-hidden="true">+</span></button>
     <div class="mm-sub" id="acc-services">
       <a class="all" href="services-installation.html">Tous les services <span class="gold">→</span></a>
-      <a href="installation-residentielle.html"><img src="assets/services-residentiel.jpg?v=20261123c" alt="">Résidentielle</a>
-      <a href="installation-commerciale.html"><img src="assets/services-commercial.jpg?v=20261123c" alt="">Commerciale</a>
-      <a href="installation-industrielle.html"><img src="assets/services-industriel.jpg?v=20261123c" alt="">Industrielle</a>
+      <a href="installation-residentielle.html"><img src="assets/services-installation-menu.jpeg?v=20261219a" alt="">Résidentielle</a>
+      <a href="installation-commerciale.html"><img src="assets/services-installation-menu.jpeg?v=20261219a" alt="">Commerciale</a>
+      <a href="installation-industrielle.html"><img src="assets/services-installation-menu.jpeg?v=20261219a" alt="">Industrielle</a>
     </div>
     <button class="mm-row" type="button" aria-expanded="false" data-acc="acc-formation">Formation<span class="plus" aria-hidden="true">+</span></button>
     <div class="mm-sub" id="acc-formation">
