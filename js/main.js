@@ -140,6 +140,57 @@
     });
   }
 
+  /* ---------- 3b. Formulaire contact (webhook LeadConnector) ---------- */
+  function initContactForm() {
+    var form = document.querySelector('[data-contact-form]') || document.getElementById('contact-form');
+    if (!form) return;
+    var status = document.getElementById('contact-form-status');
+    var WEBHOOK = 'https://services.leadconnectorhq.com/hooks/lvss9d4i38XSQXA2R6Ut/webhook-trigger/4bd64033-f2c2-4d1d-a538-7a7a9d1d2401';
+    function setStatus(msg, err){
+      if(!status) return;
+      status.textContent = msg || '';
+      status.style.color = err ? '#E07A6A' : '#C8C1B4';
+    }
+    form.addEventListener('submit', async function(e){
+      e.preventDefault();
+      var btn = form.querySelector('button[type="submit"]');
+      var fd = new FormData(form);
+      var prenom = String(fd.get('prenom') || '').trim();
+      var nom = String(fd.get('nom') || '').trim();
+      var payload = {
+        prenom: prenom,
+        nom: nom,
+        nom_complet: (prenom + ' ' + nom).trim(),
+        email: String(fd.get('email') || '').trim(),
+        telephone: String(fd.get('telephone') || '').trim(),
+        type_demande: String(fd.get('type') || '').trim(),
+        details: String(fd.get('details') || '').trim(),
+        consentement: !!fd.get('consentement'),
+        page: window.location.href,
+        source: 'site-artemis-contact'
+      };
+      if(btn){ btn.disabled = true; btn.dataset.originalText = btn.textContent; btn.textContent = 'Envoi en cours...'; }
+      setStatus('Envoi de votre demande...');
+      try {
+        var res = await fetch(WEBHOOK, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if(!res.ok && res.type !== 'opaque'){
+          throw new Error('HTTP ' + res.status);
+        }
+        setStatus('Merci ! Votre demande a ?t? envoy?e.');
+        form.reset();
+      } catch (err) {
+        console.error('[Artemis] Envoi formulaire contact:', err);
+        setStatus("Impossible d'envoyer la demande pour le moment. Appelez-nous au +1 (819) 388-8343.", true);
+      } finally {
+        if(btn){ btn.disabled = false; btn.textContent = btn.dataset.originalText || 'Envoyer ma demande ?'; }
+      }
+    });
+  }
+
   /* ---------- 5. Panier ----------
      Les produits sont enregistrés dans le localStorage du navigateur.
      Le même script gère l'ajout depuis la boutique, la pastille du menu
@@ -550,7 +601,7 @@
      Le formulaire démarre tout de suite.
      Le menu et le pied de page démarrent quand ils sont présents :
      immédiatement (fichier unique) ou après leur insertion (version modulaire). */
-  function startPage() { safe('formulaire', initRouter); safe('FAQ', initFaq); safe('panier', initCart); safe('divers', initMisc); safe('fab footer', initFabAvoidFooter); }
+  function startPage() { safe('formulaire', initRouter); safe('contact', initContactForm); safe('FAQ', initFaq); safe('panier', initCart); safe('divers', initMisc); safe('fab footer', initFabAvoidFooter); }
   function startLayout() {
     if (window.__artemisLayout) return;
     window.__artemisLayout = true;
