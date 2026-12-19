@@ -13,28 +13,33 @@
 (function () {
   'use strict';
 
-  var MAX_PRODUCTS = 4;
+  var MAX_PRODUCTS = 3;
 
-  // Produits prioritaires (ordre d'affichage souhaité). Un handle
-  // absent de Shopify est remplacé par un produit en stock.
-  var FEATURED_HANDLES = [
-    'signature-401',
-    'support-rouleau-18-big-ben',
-    'caps-rouleau-18',
-    'ductape-noir'
-  ];
+  // L'accueil met en avant les 3 produits de la catégorie
+  // « Revêtements », tous siglés « Populaire ».
+  var FEATURED_CATEGORY = 'revetements';
 
   var QUERY = [
     'query HomeProducts {',
     '  products(first: 250, sortKey: BEST_SELLING) {',
     '    edges { node {',
-    '      handle title availableForSale',
+    '      handle title availableForSale productType tags',
     '      featuredImage { url altText width height }',
     '      priceRange { minVariantPrice { amount currencyCode } }',
     '    } }',
     '  }',
     '}'
   ].join('\n');
+
+  function norm(value) {
+    var s = String(value == null ? '' : value).toLowerCase();
+    try { s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); } catch (err) {}
+    return s;
+  }
+
+  function isFeatured(p) {
+    return [p.productType].concat(p.tags || []).map(norm).indexOf(FEATURED_CATEGORY) !== -1;
+  }
 
   function ready(fn) {
     if (document.readyState !== 'loading') fn();
@@ -50,12 +55,11 @@
     var selected = [];
     var used = {};
 
-    // 1. Produits prioritaires encore présents dans Shopify.
-    FEATURED_HANDLES.forEach(function (handle) {
-      var p = byHandle[handle];
-      if (p && selected.length < MAX_PRODUCTS) {
+    // 1. Produits de la catégorie « Revêtements » (ordre Shopify).
+    nodes.forEach(function (p) {
+      if (p && selected.length < MAX_PRODUCTS && isFeatured(p)) {
         selected.push(p);
-        used[handle] = true;
+        used[p.handle] = true;
       }
     });
 
@@ -87,7 +91,7 @@
     var badge = '';
     if (!p.availableForSale) {
       badge = '<span class="product__badge product__badge--out">Épuisé</span>';
-    } else if (p.handle === 'signature-401') {
+    } else if (isFeatured(p)) {
       badge = '<span class="product__badge">Populaire</span>';
     }
 
