@@ -180,7 +180,7 @@
         if(!res.ok && res.type !== 'opaque'){
           throw new Error('HTTP ' + res.status);
         }
-        setStatus('Merci ! Votre demande a ?t? envoy?e.');
+        setStatus('Merci ! Votre demande a été envoyée.');
         form.reset();
       } catch (err) {
         console.error('[Artemis] Envoi formulaire contact:', err);
