@@ -146,7 +146,10 @@
               <div class="field"><label for="firstName">Prénom</label><input type="text" id="firstName" placeholder="Jean" required></div>
               <div class="field"><label for="lastName">Nom</label><input type="text" id="lastName" placeholder="Tremblay" required></div>
             </div>
-            <div class="field"><label for="email">Courriel</label><input type="email" id="email" placeholder="jean@courriel.com" required><p id="email-error" class="error">Entrez une adresse courriel valide.</p></div>
+            <div class="row2">
+              <div class="field"><label for="email">Courriel</label><input type="email" id="email" placeholder="jean@courriel.com" required><p id="email-error" class="error">Entrez une adresse courriel valide.</p></div>
+              <div class="field"><label for="phone">Téléphone</label><input type="tel" id="phone" placeholder="819 555-1234" required><p id="phone-error" class="error">Entrez un numéro de téléphone valide.</p></div>
+            </div>
             <div class="field">
               <label for="city">dans quelle ville êtes-vous situé?</label>
               <textarea id="city" rows="2" placeholder="ex. Sherbrooke, Québec" required></textarea>
@@ -501,7 +504,7 @@ function submitLead(){
 }
 
 // --- Lead capture -----------------------------------------------------------
-var LEAD_WEBHOOK_URL = '';
+var LEAD_WEBHOOK_URL = 'https://services.leadconnectorhq.com/hooks/lvss9d4i38XSQXA2R6Ut/webhook-trigger/1aa50405-6241-4cd2-91c7-ba1c13fcf4b0';
 function leadPayload(type){
   return {
     lead_type:type,
@@ -539,7 +542,7 @@ function sendLead(type){
     return Promise.resolve({ok:true,queued:true});
   }
   return fetch(LEAD_WEBHOOK_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(payload)})
-    .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return {ok:true};})
+    .then(function(r){if(!r.ok && r.type !== 'opaque')throw new Error('HTTP '+r.status);return {ok:true};})
     .catch(function(err){console.warn('[artemis] lead webhook failed:',err);return {ok:false,error:String(err)};});
 }
 
@@ -551,7 +554,7 @@ function sendLead(type){
   document.querySelectorAll('[data-prev]').forEach(function(btn){btn.addEventListener('click',prevStep);});
   goToStep(0,false);
 
-  ['email','city'].forEach(function(id){
+  ['email','city','phone'].forEach(function(id){
     var el=document.getElementById(id);
     if(el)el.addEventListener('input',function(){clearFieldError(id);});
   });
