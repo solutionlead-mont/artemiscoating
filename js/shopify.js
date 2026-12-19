@@ -239,6 +239,12 @@
     }).join('');
   }
 
+  /* Produits « Revêtements » = populaires (badge dans la grille). */
+  function isPopular(p) {
+    var cats = [p.productType].concat(p.tags || []).map(norm);
+    return cats.indexOf('revetements') !== -1;
+  }
+
   function cardHTML(p) {
     var v = defaultVariant(p);
     var imgSource = v.image ? v.image.url : (p.image ? p.image.url : '');
@@ -257,14 +263,17 @@
     var shownPrice = from ? p.min : price;
     var shownCompare = from ? p.compareAt : compare;
 
+    var badge = '';
+    if (out) badge = '<span class="shop-card__badge shop-card__badge--out">Épuisé</span>';
+    else if (isPopular(p)) badge = '<span class="shop-card__badge">Populaire</span>';
+    else if (compare > price) badge = '<span class="shop-card__badge">En solde</span>';
+
     return '<article class="shop-card" data-product-id="' + esc(p.id) + '" data-handle="' + esc(p.handle) + '">' +
       '<div class="shop-card__media">' +
         (src
           ? '<img src="' + esc(src) + '" srcset="' + esc(srcset) + '" sizes="(max-width:640px) 100vw, (max-width:1100px) 50vw, 33vw" alt="' + esc(alt) + '" loading="lazy" decoding="async">'
           : '<span class="shop-card__noimg" aria-hidden="true"></span>') +
-        (out
-          ? '<span class="shop-card__badge shop-card__badge--out">Épuisé</span>'
-          : (compare > price ? '<span class="shop-card__badge">En solde</span>' : '')) +
+        badge +
       '</div>' +
       '<div class="shop-card__body">' +
         '<h2 class="shop-card__name"><a class="shop-card__link" href="' + esc(href) + '">' + esc(p.title) + '</a></h2>' +
