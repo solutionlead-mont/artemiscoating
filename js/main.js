@@ -151,6 +151,7 @@
       status.textContent = msg || '';
       status.style.color = err ? '#E07A6A' : (ok ? '#7FBF8A' : '#C8C1B4');
       status.style.fontWeight = ok ? '700' : '400';
+      status.style.fontSize = ok ? '18px' : '14px';
     }
     form.addEventListener('submit', async function(e){
       e.preventDefault();
