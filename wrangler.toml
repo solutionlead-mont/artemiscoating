@@ -1,0 +1,11 @@
+name = "artemis-coating"
+main = "worker.js"
+compatibility_date = "2026-12-21"
+
+[assets]
+directory = "."
+
+# Les liaisons KV et secrets se configurent dans le tableau de bord Cloudflare :
+# - KV namespace binding : PRICES_KV
+# - Secret               : ADMIN_PASSWORD
+# Ne mettez jamais le mot de passe dans ce fichier.

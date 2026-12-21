@@ -198,15 +198,15 @@ Le site pèse ~12,8 Mo et son plus gros fichier fait 1,86 Mo : très en dessous 
 
 ### 3. Mettre à jour les prix en ligne
 
-Le site inclut maintenant une **Pages Function** (`functions/api/prices.js`) qui stocke les tarifs dans une **KV Cloudflare**. Vous pouvez donc modifier les prix **directement en ligne** depuis l'admin, sans republier le site.
+Le site inclut maintenant un **Worker Cloudflare** (`worker.js`) qui stocke les tarifs dans une **KV Cloudflare**. Vous pouvez donc modifier les prix **directement en ligne** depuis l'admin, sans republier le site.
 
 Procédure complète : voir **CLOUDFLARE-DEPLOY.md** à la racine du projet.
 
 En résumé :
 
-1. Créez un namespace KV et liez-le au projet Pages sous le nom `PRICES_KV`.
+1. Créez un namespace KV et liez-le au Worker sous le nom `PRICES_KV`.
 2. Ajoutez le secret `ADMIN_PASSWORD` dans les variables d'environnement du projet.
-3. Déployez le dossier **avec** le dossier `functions/`.
+3. Déployez le dossier tel quel (le `git push` redéploie automatiquement le Worker).
 4. Ouvrez `https://votre-site/estimateur/admin.html`, saisissez le mot de passe, modifiez les prix et cliquez sur **Enregistrer dans prices.json**.
 5. Rechargez l'estimateur : les nouveaux prix sont utilisés immédiatement.
 
@@ -221,8 +221,8 @@ L'écriture dans l'API est protégée par le secret `ADMIN_PASSWORD`. Pour prot�
 
 ### 5. Fichiers à exclure / à conserver sur Cloudflare
 
-- À conserver : tout le site, **y compris `functions/api/prices.js`** et `estimateur/prices.json` (utilisé comme valeur initiale si la KV est vide).
-- À exclure si vous le souhaitez : `serveur-enregistrement.js`, `Demarrer-le-site.bat`, `estimateur/save-prices.php`, `wrangler.toml.example`, `LISEZMOI.md`, `gabarit-page.html`.
+- À conserver : tout le site, **y compris `worker.js` et `wrangler.toml`** et `estimateur/prices.json` (utilisé comme valeur initiale si la KV est vide).
+- À exclure si vous le souhaitez : `serveur-enregistrement.js`, `Demarrer-le-site.bat`, `estimateur/save-prices.php`, `LISEZMOI.md`, `gabarit-page.html` (`.assetsignore` exclut déjà les fichiers de configuration).
 
 `CLOUDFLARE-DEPLOY.md` contient la procédure pas à pas et le dépannage.
 

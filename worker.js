@@ -1,10 +1,11 @@
 /* =========================================================
-   Artemis Coating - Cloudflare Pages Function (online prices)
+   Artemis Coating - Cloudflare Worker (static site + prices API)
 
    - GET  /api/prices          -> reads prices from KV (or static prices.json fallback)
    - POST /api/prices          -> writes prices to KV (password required)
+   - everything else           -> served from the static assets
 
-   Bindings required in Cloudflare Pages:
+   Bindings required in Cloudflare Workers:
    - KV namespace binding: PRICES_KV
    - Secret:               ADMIN_PASSWORD
    ========================================================= */
@@ -52,9 +53,7 @@ async function readFallback(request) {
   }
 }
 
-export async function onRequestGet(context) {
-  const { request, env } = context;
-
+async function getPrices(request, env) {
   try {
     if (env.PRICES_KV) {
       const stored = await env.PRICES_KV.get(KV_KEY, 'text');
@@ -77,9 +76,7 @@ export async function onRequestGet(context) {
   return json({ ok: false, error: 'Aucun tarif disponible.' }, 404);
 }
 
-export async function onRequestPost(context) {
-  const { request, env } = context;
-
+async function postPrices(request, env) {
   const provided = request.headers.get('X-Admin-Password') || '';
   const expected = env.ADMIN_PASSWORD || '';
 
@@ -122,14 +119,35 @@ export async function onRequestPost(context) {
   }
 }
 
-export async function onRequestOptions() {
-  return new Response(null, {
-    status: 204,
-    headers: {
-      'Access-Control-Allow-Origin': '*',
-      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-      'Access-Control-Allow-Headers': 'Content-Type, X-Admin-Password',
-      'Access-Control-Max-Age': '86400'
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+    const path = url.pathname.replace(/\/+$/, '') || '/';
+
+    if (path === '/api/prices') {
+      if (request.method === 'OPTIONS') {
+        return new Response(null, {
+          status: 204,
+          headers: {
+            'Access-Control-Allow-Origin': '*',
+            'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
+            'Access-Control-Allow-Headers': 'Content-Type, X-Admin-Password',
+            'Access-Control-Max-Age': '86400'
+          }
+        });
+      }
+      if (request.method === 'GET') return getPrices(request, env);
+      if (request.method === 'POST') return postPrices(request, env);
+      return json({ ok: false, error: 'Méthode non autorisée.' }, 405, { Allow: 'GET, POST, OPTIONS' });
     }
-  });
-}
+
+    if (env.ASSETS) {
+      return env.ASSETS.fetch(request);
+    }
+
+    return new Response('404 – ' + url.pathname, {
+      status: 404,
+      headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+    });
+  }
+};
