@@ -198,22 +198,33 @@ Le site pèse ~12,8 Mo et son plus gros fichier fait 1,86 Mo : très en dessous 
 
 ### 3. Mettre à jour les prix en ligne
 
-Sur Cloudflare Pages, l'admin **ne peut pas écrire** dans le `prices.json` du site : l'hébergement est statique.
+Le site inclut maintenant une **Pages Function** (`functions/api/prices.js`) qui stocke les tarifs dans une **KV Cloudflare**. Vous pouvez donc modifier les prix **directement en ligne** depuis l'admin, sans republier le site.
 
-1. Modifiez les prix en local via WAMP (`http://localhost/artemis-site/estimateur/admin.html`) ou avec `Demarrer-le-site.bat` + `http://127.0.0.1:8090/estimateur/admin.html` (écriture directe), ou via **Télécharger une copie**.
-2. Republiez `estimateur/prices.json` : upload direct (nouveau déploiement avec le dossier complet) ou `git push` si vous utilisez Git.
-3. Rechargez l'estimateur : les nouveaux prix sont utilisés.
+Procédure complète : voir **CLOUDFLARE-DEPLOY.md** à la racine du projet.
+
+En résumé :
+
+1. Créez un namespace KV et liez-le au projet Pages sous le nom `PRICES_KV`.
+2. Ajoutez le secret `ADMIN_PASSWORD` dans les variables d'environnement du projet.
+3. Déployez le dossier **avec** le dossier `functions/`.
+4. Ouvrez `https://votre-site/estimateur/admin.html`, saisissez le mot de passe, modifiez les prix et cliquez sur **Enregistrer dans prices.json**.
+5. Rechargez l'estimateur : les nouveaux prix sont utilisés immédiatement.
+
+Sans KV configurée, l'ancien comportement reste disponible : modifier en local puis republier `estimateur/prices.json`.
 
 ### 4. Protéger l'admin
 
-`estimateur/admin.html` n'a **pas de mot de passe**. Il est donc **exclu du dossier publié** : l'admin reste accessible uniquement en local via WAMP. Si vous voulez un jour le publier, deux options :
+L'écriture dans l'API est protégée par le secret `ADMIN_PASSWORD`. Pour protéger aussi la page admin elle-même :
 
-- **Cloudflare Access (Zero Trust)** : créez une application Access sur le domaine et une règle qui n'autorise que votre e-mail sur le chemin `/estimateur/admin.html`. Les visiteurs non autorisés sont bloqués avant même de voir la page.
-- **Ou** gardez-le hors ligne et modifiez les prix en local, puis republiez `estimateur/prices.json`.
+- **Cloudflare Access (Zero Trust)** : créez une application Access sur le domaine et une règle qui n'autorise que votre e-mail sur `/estimateur/admin.html`. Les visiteurs non autorisés sont bloqués avant même de voir la page.
+- **Plus simple :** supprimez `estimateur/admin.html` du dossier publié. Vous garderez l'admin uniquement en local.
 
-### 5. Modifier les prix directement en ligne (facultatif)
+### 5. Fichiers à exclure / à conserver sur Cloudflare
 
-Cloudflare le permet avec **Pages Functions** + **KV** (ou R2) : une petite API protégée par mot de passe qui lit/écrit `prices.json`, et un admin adapté. Le site actuel n'en a pas besoin ; cette évolution peut être ajoutée plus tard.
+- À conserver : tout le site, **y compris `functions/api/prices.js`** et `estimateur/prices.json` (utilisé comme valeur initiale si la KV est vide).
+- À exclure si vous le souhaitez : `serveur-enregistrement.js`, `Demarrer-le-site.bat`, `estimateur/save-prices.php`, `wrangler.toml.example`, `LISEZMOI.md`, `gabarit-page.html`.
+
+`CLOUDFLARE-DEPLOY.md` contient la procédure pas à pas et le dépannage.
 
 ### Bon à savoir
 

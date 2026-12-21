@@ -219,10 +219,25 @@ function applyPricing(d){
   if(d.surcharges&&typeof d.surcharges==='object')SURCHARGES=d.surcharges;
 }
 function loadPricing(){
-  return fetch('estimateur/prices.json',{cache:'no-store'})
+  /* En ligne, les tarifs viennent de l'API Cloudflare (KV) ; en local,
+     du fichier estimateur/prices.json. */
+  var host = location.hostname;
+  var isLocal = host === '127.0.0.1' || host === 'localhost' || host === '[::1]' || host === '::1';
+  var source = isLocal ? 'estimateur/prices.json' : '/api/prices';
+
+  return fetch(source,{cache:'no-store'})
     .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
     .then(function(d){applyPricing(d);updateEstimate();})
-    .catch(function(e){console.warn('[estimateur] prices.json indisponible — tarifs par défaut utilisés.',e);});
+    .catch(function(e){
+      console.warn('[estimateur] API/prices.json indisponible — tarifs par défaut utilisés.',e);
+      /* Repli sur le fichier statique si l'API n'est pas encore déployée. */
+      if (source !== 'estimateur/prices.json') {
+        return fetch('estimateur/prices.json',{cache:'no-store'})
+          .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.json();})
+          .then(function(d){applyPricing(d);updateEstimate();})
+          .catch(function(){});
+      }
+    });
 }
 
 let state={firstName:'',lastName:'',phone:'',email:'',city:'',installType:'',rooms:[],room:'',sqft:0,epoxy:'',submitted:false,consent:false,consentBasis:null,consentAt:null,estimateMin:0,estimateMax:0,estimateBreakdown:null};
