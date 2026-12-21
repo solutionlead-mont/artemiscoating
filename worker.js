@@ -13,7 +13,24 @@
 'use strict';
 
 const KV_KEY = 'prices.json';
-const FALLBACK_URL = '/estimateur/prices.json';
+
+/* Valeurs initiales identiques à estimateur/prices.json.
+   Évite un fetch interne vers les assets, qui peut échouer selon la configuration. */
+const FALLBACK_PRICING = {
+  version: 1,
+  updatedAt: '2026-11-10T14:35:41.002Z',
+  basePricing: {
+    epoxy: { entry: [4, 8], mid: [5, 9], premium: [8, 15] }
+  },
+  surcharges: {
+    commercial:       { label: 'Installation commerciale', min: 2,   max: 4 },
+    industrial:       { label: 'Installation industrielle', min: 3,   max: 6 },
+    outdoor_nonepoxy: { label: 'Installation extérieure',   min: 3,   max: 6 },
+    outdoor_epoxy_uv: { label: 'Revêtement extérieur UV',  min: 1.5, max: 3 },
+    concrete_minor:   { label: 'Béton — fissures mineures',   min: 1,   max: 2.5 },
+    concrete_major:   { label: 'Béton — réparation majeure',  min: 3,   max: 6 }
+  }
+};
 
 function json(data, status = 200, extraHeaders = {}) {
   return new Response(JSON.stringify(data), {
@@ -42,17 +59,6 @@ function validPricing(data) {
   );
 }
 
-async function readFallback(request) {
-  try {
-    const res = await fetch(new URL(FALLBACK_URL, request.url), { cache: 'no-store' });
-    if (!res.ok) return null;
-    const data = await res.json();
-    return validPricing(data) ? data : null;
-  } catch (error) {
-    return null;
-  }
-}
-
 async function getPrices(request, env) {
   try {
     if (env.PRICES_KV) {
@@ -68,12 +74,7 @@ async function getPrices(request, env) {
     return json({ ok: false, error: 'Lecture KV impossible : ' + error.message }, 500);
   }
 
-  const fallback = await readFallback(request);
-  if (fallback) {
-    return json(Object.assign({ source: 'static-fallback' }, fallback));
-  }
-
-  return json({ ok: false, error: 'Aucun tarif disponible.' }, 404);
+  return json(Object.assign({ source: 'static-fallback' }, FALLBACK_PRICING));
 }
 
 async function postPrices(request, env) {
